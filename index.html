@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F2E9" id="metaTheme">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="منيو رقمي تفاعلي لكافتيريا يوم الشاي في قطر: تصفح الأقسام، اختر صنفك، وأرسل طلبك مباشرة إلى واتساب المطعم.">
+  <title>يوم الشاي · Tea Day — منيو رقمي تفاعلي</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F3D2E'/%3E%3Cpath d='M18 27h24v9a12 12 0 0 1-12 12 12 12 0 0 1-12-12z' fill='%23F7B733'/%3E%3Cpath d='M42 30h4a6 6 0 0 1 0 12h-4' stroke='%23F7B733' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE (attributes repeated on every symbol on purpose:
+     a <use> clone inherits from the <use> element, not from this sprite) ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12H4.5M10.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.6"/><path d="m20.2 20.2-4.4-4.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.2h3.1l1.9 4.7-2.3 1.5a12.2 12.2 0 0 0 5.9 5.9l1.5-2.3 4.7 1.9V18a2.4 2.4 0 0 1-2.6 2.4C12.6 19.8 5.3 12.5 4.6 5.8A2.4 2.4 0 0 1 7 3.2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3a8.7 8.7 0 0 0-7.4 13.3L3.3 21l4.5-1.2A8.7 8.7 0 1 0 12 3.3z"/><path d="M8.9 8.2c0 3.6 3 6.6 6.6 6.6.6 0 1.1-.5 1.1-1.1v-1.1l-2-1-1 1a6 6 0 0 1-2.5-2.5l1-1-1-2H10c-.6 0-1.1.5-1.1 1.1z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.8A8.6 8.6 0 0 1 9.2 3.5a8.6 8.6 0 1 0 11.3 11.3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l2 5.4 5.6 1.9-5.6 1.9-2 5.4-2-5.4L4.4 10.7 10 8.8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4.2-4.4 6.5-7.7 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 13.3 7.8 16.6 12 21z"/><circle cx="12" cy="10.3" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 9.2 5.2 3.6h13.6l1.8 5.6"/><path d="M4.6 9.2V20a.8.8 0 0 0 .8.8h13.2a.8.8 0 0 0 .8-.8V9.2"/><path d="M9.6 20.8v-6h4.8v6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 8h12.8l-1 12.2a1 1 0 0 1-1 .8H7.6a1 1 0 0 1-1-.8z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3.2l9 7.4V20a1 1 0 0 1-1 1h-5v-6.4H9V21H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.4v6.2a2.2 2.2 0 0 0 4.4 0V3.4M9.2 11.8V20.6"/><path d="M16.4 3.4c-1.4 2-2 3.9-2 5.6 0 1.3.8 2.2 2 2.2h1.2V3.4z"/></symbol>
+  <symbol id="i-scooter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.8" cy="17.2" r="2.8"/><circle cx="18.2" cy="17.2" r="2.8"/><path d="M8.6 17.2h6.8M13.4 17.2l-2.2-8h3.6l2.4 8"/><path d="M11.2 9.2H8.4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="8.6" width="11.4" height="11.4" rx="2.4"/><path d="M15.4 5.4a2 2 0 0 0-2-2H6a2.6 2.6 0 0 0-2.6 2.6V13a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 7h15.2M9.4 7V4.6h5.2V7M6.6 7l.9 13.4h9l.9-13.4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h8M4 17h5"/><path d="M17.5 7.5v10M15 15l2.5 2.5L20 15"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+</svg>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar" id="topbar" data-mode="home">
+  <div class="topbar-in">
+    <button class="iconbtn back" id="backBtn" type="button" aria-label="Back" hidden>
+      <svg class="ico"><use href="#i-back"/></svg>
+    </button>
+
+    <a class="brand" id="brand" href="#/">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 8h11v4.4a5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 6 12.4z" fill="currentColor"/>
+          <path d="M17 9.4h1.6a2.6 2.6 0 0 1 0 5.2H17" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M9.6 5.6c-.8-1-.8-2 0-3M13 5.6c-.8-1-.8-2 0-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong data-i18n="brand">يوم الشاي</strong><small>Tea Day</small></span>
+    </a>
+
+    <span class="top-title" id="topTitle" hidden></span>
+
+    <div class="searchwrap" id="searchWrap" hidden>
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search">
+      <button class="search-clear" id="searchClear" type="button" aria-label="Clear" hidden>
+        <svg class="ico"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="iconbtn langbtn" id="langBtn" type="button" aria-label="Language">EN</button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Theme">
+        <svg class="ico"><use href="#i-moon"/></svg>
+      </button>
+      <button class="iconbtn" id="searchBtn" type="button" aria-label="Search">
+        <svg class="ico"><use href="#i-search"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HOME ================= -->
+  <section class="view" id="viewHome">
+
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <ellipse cx="97" cy="154" rx="66" ry="11"/>
+          <path d="M50 74h92v36a30 30 0 0 1-30 30H80a30 30 0 0 1-30-30z"/>
+          <path d="M142 84h10a16 16 0 0 1 0 32h-10"/>
+          <path d="M78 50c-7-9-7-17 0-26M99 44c-7-11-7-21 0-32M120 50c-7-9-7-17 0-26"/>
+        </svg>
+      </div>
+
+      <div class="hero-inner wrap">
+        <div class="hero-badge">
+          <span class="pulse"></span>
+          <span data-i18n="openNow">مفتوح الآن</span>
+          <span class="dot-sep">·</span>
+          <span data-i18n="delivery247">توصيل ٢٤ ساعة</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">يوم الشاي</h1>
+        <p class="hero-lede" data-i18n="heroLede">منيو رقمي تفاعلي — اختر أصنافك وأرسل طلبك إلى واتساب المطعم بضغطة واحدة.</p>
+
+        <div class="hero-stats">
+          <span><b id="statItems">532</b> <span data-i18n="statItems">صنف</span></span>
+          <i></i>
+          <span><b id="statBranches">6</b> <span data-i18n="statBranches">فروع</span></span>
+          <i></i>
+          <span><b>24/7</b> <span data-i18n="statOpen">مفتوح</span></span>
+        </div>
+
+        <button class="hero-search" id="heroSearch" type="button">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <span data-i18n="heroSearch">ابحث عن طبقك المفضل…</span>
+        </button>
+
+        <div class="branch-card">
+          <div class="branch-head">
+            <span class="branch-label">
+              <svg class="ico"><use href="#i-pin"/></svg>
+              <span data-i18n="branch">الفرع</span>
+            </span>
+            <span class="select-wrap">
+              <select id="branchSelect" class="branch-select" aria-label="Branch"></select>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <div class="branch-actions">
+            <a class="btn btn-glass" id="heroCall" href="tel:44146262">
+              <svg class="ico"><use href="#i-phone"/></svg><span data-i18n="call">اتصال</span>
+            </a>
+            <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">
+              <svg class="ico"><use href="#i-wa"/></svg><span data-i18n="whatsapp">واتساب</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail-section">
+      <div class="wrap sec-head-row">
+        <div>
+          <div class="eyebrow" data-i18n="popEyebrow">مختارات الزبائن</div>
+          <h2 class="h2" data-i18n="popTitle">الأكثر طلباً</h2>
+        </div>
+        <span class="rail-hint" data-i18n="swipeHint">اسحب ←</span>
+      </div>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <section class="wrap cats-section">
+      <div class="sec-head-row">
+        <div>
+          <div class="eyebrow" data-i18n="catsEyebrow">تصفح القائمة</div>
+          <h2 class="h2" data-i18n="catsTitle">الأقسام</h2>
+        </div>
+        <span class="muted-note" id="totalItems"></span>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </section>
+
+  </section>
+
+  <!-- ================= LIST (category / search) ================= -->
+  <section class="view" id="viewList" hidden>
+
+    <div class="wrap list-head">
+      <div class="list-title-row">
+        <span class="list-emoji" id="listEmoji">🍔</span>
+        <h1 class="list-title" id="listTitle"></h1>
+        <span class="count-pill" id="listCount">0</span>
+      </div>
+      <p class="list-sub" id="listSub"></p>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-in wrap">
+        <button class="tool-btn" id="filterBtn" type="button">
+          <svg class="ico"><use href="#i-filter"/></svg>
+          <span data-i18n="filters">فلترة</span>
+          <span class="tool-badge" id="filterCount" hidden>0</span>
+        </button>
+        <label class="tool-btn tool-select">
+          <svg class="ico"><use href="#i-sort"/></svg>
+          <select id="sortSelect" aria-label="Sort">
+            <option value="menu" data-i18n="sortMenu">الأساسي</option>
+            <option value="asc" data-i18n="sortAsc">الأقل سعراً</option>
+            <option value="desc" data-i18n="sortDesc">الأعلى سعراً</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="wrap active-filters" id="activeFilters"></div>
+
+    <div class="wrap" id="listBody"></div>
+
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8h11v4.4a5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 6 12.4z" fill="currentColor"/>
+            <path d="M17 9.4h1.6a2.6 2.6 0 0 1 0 5.2H17" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M9.6 5.6c-.8-1-.8-2 0-3M13 5.6c-.8-1-.8-2 0-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong data-i18n="brand">يوم الشاي</strong>
+          <small>Tea Day Cafeteria · Lusail, Qatar</small>
+        </div>
+      </div>
+      <p class="foot-note" data-i18n="footNote">منيو رقمي تفاعلي — تصفح، اختر، وأرسل طلبك على واتساب مباشرة. بدون تطبيق، وبدون أي رسوم على المطعم.</p>
+    </div>
+
+    <div class="foot-links">
+      <a href="https://wa.me/97431656262" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>3165 6262</span></a>
+      <a href="tel:44146262"><svg class="ico"><use href="#i-phone"/></svg><span>4414 6262</span></a>
+      <a href="https://www.instagram.com/teadaycafe" target="_blank" rel="noopener"><span>Instagram</span></a>
+      <a href="https://www.teadaycafeqatar.com" target="_blank" rel="noopener"><span>Website</span></a>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Tea Day</span>
+      <span class="foot-credit" data-i18n="footCredit">Digital menu · منيو إلكتروني</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING CART ============ -->
+<button class="cartbar" id="cartbar" type="button" aria-label="View order">
+  <span class="cartbar-ico">
+    <svg class="ico"><use href="#i-bag"/></svg>
+    <span class="cartbar-count" id="cartbarCount">0</span>
+  </span>
+  <span class="cartbar-txt">
+    <span class="cartbar-label" data-i18n="yourOrder">طلبك</span>
+    <span class="cartbar-total"><b id="cartbarTotal">0</b> QAR</span>
+  </span>
+  <span class="cartbar-cta"><span data-i18n="viewOrder">عرض الطلب</span><svg class="ico"><use href="#i-arrow"/></svg></span>
+</button>
+
+<!-- ============ TAB BAR ============ -->
+<nav class="tabbar" aria-label="Navigation">
+  <div class="tabbar-in">
+    <button class="tab on" type="button" data-tab="home">
+      <svg class="ico"><use href="#i-home"/></svg><span data-i18n="tabHome">الرئيسية</span>
+    </button>
+    <button class="tab" type="button" data-tab="cats">
+      <svg class="ico"><use href="#i-grid"/></svg><span data-i18n="tabCats">الأقسام</span>
+    </button>
+    <button class="tab" type="button" data-open-cart>
+      <span class="tab-badge" id="tabBadge" hidden>0</span>
+      <svg class="ico"><use href="#i-bag"/></svg><span data-i18n="tabCart">السلة</span>
+    </button>
+    <a class="tab" id="tabCall" href="tel:44146262">
+      <svg class="ico"><use href="#i-phone"/></svg><span data-i18n="tabCall">اتصال</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="overlay" id="ovDetail">
+  <div class="scrim" data-close="detail"></div>
+  <div class="sheet sheet--detail" role="dialog" aria-modal="true" aria-label="Item">
+    <div class="grab"></div>
+    <button class="sheet-x" type="button" data-close="detail" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="sheet-body" id="detailBody"></div>
+    <div class="sheet-foot" id="detailFoot"></div>
+  </div>
+</div>
+
+<div class="overlay" id="ovFilters">
+  <div class="scrim" data-close="filters"></div>
+  <div class="sheet sheet--filters" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2 id="filtersTitle" data-i18n="filtersTitle">الفلاتر</h2>
+      <button class="sheet-x sheet-x--inline" type="button" data-close="filters" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="fgroup">
+        <span class="flabel" data-i18n="priceLabel">السعر</span>
+        <div class="fchips" id="priceChips"></div>
+      </div>
+      <div class="fgroup">
+        <span class="flabel" data-i18n="tagLabel">النوع</span>
+        <div class="fchips" id="tagChips"></div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="filter-foot">
+        <button class="btn btn-outline" type="button" id="resetFilters">
+          <span data-i18n="reset">إعادة الضبط</span>
+        </button>
+        <button class="btn btn-primary" type="button" id="applyFilters">
+          <span data-i18n="showResults">عرض النتائج</span>
+          <b class="btn-num" id="filterPreview">0</b>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ovCart">
+  <div class="scrim" data-close="cart"></div>
+  <div class="sheet sheet--cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2 id="cartTitle" data-i18n="cartTitle">سلة الطلبات</h2>
+      <button class="sheet-x sheet-x--inline" type="button" data-close="cart" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+
+    <div class="sheet-body">
+      <div id="cartLines"></div>
+
+      <div class="cart-form" id="cartForm">
+        <div class="field">
+          <span class="field-label" data-i18n="orderType">نوع الطلب</span>
+          <div class="seg" id="orderTypeSeg">
+            <button class="seg-btn on" type="button" data-type="delivery">
+              <svg class="ico"><use href="#i-scooter"/></svg><span data-i18n="typeDelivery">توصيل</span>
+            </button>
+            <button class="seg-btn" type="button" data-type="pickup">
+              <svg class="ico"><use href="#i-bag"/></svg><span data-i18n="typePickup">استلام</span>
+            </button>
+            <button class="seg-btn" type="button" data-type="dinein">
+              <svg class="ico"><use href="#i-fork"/></svg><span data-i18n="typeDinein">في المطعم</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="addrInput" id="addrLabel">العنوان</label>
+          <input class="input" id="addrInput" type="text" autocomplete="street-address">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="noteInput" data-i18n="notesLabel">ملاحظات (اختياري)</label>
+          <input class="input" id="noteInput" type="text">
+        </div>
+
+        <div class="sum" id="cartSum"></div>
+
+        <button class="link-btn" type="button" data-clear-cart>
+          <svg class="ico"><use href="#i-trash"/></svg><span data-i18n="clearCart">تفريغ السلة</span>
+        </button>
+      </div>
+
+      <div class="cart-empty" id="cartEmpty" hidden>
+        <div class="empty-ico">🧺</div>
+        <p class="empty-t" data-i18n="emptyTitle">سلة الطلبات فارغة</p>
+        <p class="empty-s" data-i18n="emptyText">أضف أصنافك المفضلة من المنيو، وسنجهّز طلبك في ثوانٍ.</p>
+        <button class="btn btn-primary" type="button" data-browse-menu>
+          <span data-i18n="browseMenu">تصفح المنيو</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sheet-foot" id="cartFoot">
+      <button class="btn btn-wa btn-lg" type="button" id="sendBtn">
+        <svg class="ico"><use href="#i-wa"/></svg>
+        <span data-i18n="sendOrder">إرسال الطلب عبر واتساب</span>
+      </button>
+      <p class="hint" data-i18n="waHint">سيفتح واتساب مع تفاصيل طلبك جاهزة — اضغط إرسال فقط.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ovInfo">
+  <div class="scrim" data-close="info"></div>
+  <div class="sheet sheet--info" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2 id="infoTitle" data-i18n="infoTitle">الفروع والتواصل</h2>
+      <button class="sheet-x sheet-x--inline" type="button" data-close="info" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="info-hero">
+        <div class="info-row">
+          <svg class="ico"><use href="#i-clock"/></svg>
+          <span data-i18n="hours">مفتوح يومياً · ٢٤ ساعة</span>
+        </div>
+        <div class="info-row">
+          <svg class="ico"><use href="#i-scooter"/></svg>
+          <span data-i18n="deliveryNote">توصيل سريع داخل المدينة</span>
+        </div>
+      </div>
+      <div class="info-branches" id="branchList"></div>
+      <div class="info-social">
+        <a class="mini-btn" href="https://www.instagram.com/teadaycafe" target="_blank" rel="noopener">Instagram</a>
+        <a class="mini-btn" href="https://www.teadaycafeqatar.com" target="_blank" rel="noopener">teadaycafeqatar.com</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:24px;text-align:center;font-family:sans-serif">
+    هذا المنيو يحتاج تشغيل JavaScript لعرض الأصناف والطلب عبر واتساب.
+  </div>
+</noscript>
+
+<script src="data/menu-core.js"></script>
+<script src="data/menu-part-1.js"></script>
+<script src="data/menu-part-2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
