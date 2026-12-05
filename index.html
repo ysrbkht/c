@@ -128,28 +128,6 @@
           <span data-i18n="heroSearch">ابحث عن طبقك المفضل…</span>
         </button>
 
-        <div class="branch-card">
-          <div class="branch-top">
-            <span class="branch-label">
-              <svg class="ico"><use href="#i-pin"/></svg>
-              <span data-i18n="branch">الفرع</span>
-            </span>
-            <span class="select-wrap">
-              <select id="branchSelect" class="branch-select" aria-label="Branch"></select>
-              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </div>
-          <div class="branch-actions">
-            <a class="contact-btn contact-call" id="heroCall" href="tel:44116262">
-              <span class="contact-ico"><svg class="ico"><use href="#i-phone"/></svg></span>
-              <span class="contact-txt"><b data-i18n="call">اتصال</b><small id="heroCallNum">4411 6262</small></span>
-            </a>
-            <a class="contact-btn contact-wa" id="heroWa" href="#" target="_blank" rel="noopener">
-              <span class="contact-ico"><svg class="ico"><use href="#i-wa"/></svg></span>
-              <span class="contact-txt"><b data-i18n="whatsapp">واتساب</b><small id="heroWaNum">6698 6262</small></span>
-            </a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -277,9 +255,9 @@
       <span class="tab-badge" id="tabBadge" hidden>0</span>
       <svg class="ico"><use href="#i-bag"/></svg><span data-i18n="tabCart">السلة</span>
     </button>
-    <a class="tab" id="tabCall" href="tel:44146262">
+    <button class="tab" type="button" data-open-info>
       <svg class="ico"><use href="#i-phone"/></svg><span data-i18n="tabCall">اتصال</span>
-    </a>
+    </button>
   </div>
 </nav>
 
@@ -351,6 +329,14 @@
             <button class="seg-btn" type="button" data-type="dinein">
               <svg class="ico"><use href="#i-fork"/></svg><span data-i18n="typeDinein">في المطعم</span>
             </button>
+          </div>
+        </div>
+
+        <div class="field" id="branchField" hidden>
+          <label class="field-label" for="cartBranch" data-i18n="chooseBranch">الفرع</label>
+          <div class="sel-wrap">
+            <select class="input field-select" id="cartBranch"></select>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
         </div>
 

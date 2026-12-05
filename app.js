@@ -129,7 +129,7 @@
       chooseOption: 'اختر الحجم أو النوع', qty: 'الكمية', addToOrder: 'أضف إلى الطلب',
       addedToast: 'أُضيف إلى طلبك', sentToast: 'تم تجهيز طلبك في واتساب',
       copiedToast: 'تم نسخ الطلب', clearedToast: 'تم تفريغ السلة', needField: 'أدخل {f} أولاً',
-      branchChanged: 'تم تغيير الفرع'
+      branchChanged: 'تم تغيير الفرع', chooseBranch: 'الفرع', pickBranch: 'اختر الفرع…', needBranch: 'اختر الفرع أولاً'
     },
     en: {
       brand: 'Tea Day',
@@ -171,7 +171,7 @@
       chooseOption: 'Choose an option', qty: 'Quantity', addToOrder: 'Add to order',
       addedToast: 'Added to your order', sentToast: 'Your order is ready in WhatsApp',
       copiedToast: 'Order copied', clearedToast: 'Basket cleared', needField: 'Please add {f} first',
-      branchChanged: 'Branch updated'
+      branchChanged: 'Branch updated', chooseBranch: 'Branch', pickBranch: 'Choose a branch…', needBranch: 'Please choose a branch first'
     }
   };
 
@@ -187,7 +187,7 @@
   var state = {
     lang: 'ar',
     theme: 'light',
-    branch: BRANCHES.length ? BRANCHES[0].id : '',
+    branch: '',
     view: 'home',
     cat: 'all',
     query: '',
@@ -247,10 +247,7 @@
   var priceChips = $('priceChips');
   var tagChips = $('tagChips');
   var filterPreview = $('filterPreview');
-  var branchSelect = $('branchSelect');
-  var heroCall = $('heroCall');
-  var heroWa = $('heroWa');
-  var tabCall = $('tabCall');
+  var cartBranch = $('cartBranch');
   var cartbar = $('cartbar');
   var cartbarCount = $('cartbarCount');
   var cartbarTotal = $('cartbarTotal');
@@ -290,10 +287,13 @@
   function itemSub(it) { return state.lang === 'ar' ? it.en : it.ar; }
   function vLabel(v) { return state.lang === 'ar' ? v.ar : v.en; }
   function catName(c) { return state.lang === 'ar' ? c.ar : c.en; }
-  function branch() {
+  /* orders default to the first branch; pickup and dine-in choose their own */
+  function mainBranch() { return BRANCHES[0]; }
+  function chosenBranch() {
     for (var i = 0; i < BRANCHES.length; i++) if (BRANCHES[i].id === state.branch) return BRANCHES[i];
-    return BRANCHES[0] || { ar: 'Tea Day', en: 'Tea Day', tel: '', wa: '', waLabel: '' };
+    return null;
   }
+  function needsBranch() { return state.orderType !== 'delivery'; }
   function rgba(hex, a) {
     var h = String(hex).replace('#', '');
     if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
@@ -574,6 +574,7 @@
     addrLabel.textContent = t(label);
     addrInput.placeholder = t(ph);
     noteInput.placeholder = t('notesPh');
+    renderCartBranch();
   }
 
   function renderDetail() {
@@ -645,23 +646,18 @@
     }).join('');
   }
 
-  function renderBranchSelect() {
-    branchSelect.innerHTML = BRANCHES.map(function (b) {
+  function renderCartBranch() {
+    var show = needsBranch();
+    $('branchField').hidden = !show;
+    if (!show) return;
+    var placeholder = '<option value="" disabled' + (state.branch ? '' : ' selected') + '>' + esc(t('pickBranch')) + '</option>';
+    cartBranch.innerHTML = placeholder + BRANCHES.map(function (b) {
       return '<option value="' + b.id + '"' + (b.id === state.branch ? ' selected' : '') + '>' +
         esc(state.lang === 'ar' ? b.ar : b.en) + ' — ' + esc(b.tel) +
         '</option>';
     }).join('');
   }
 
-  function applyBranch() {
-    var b = branch();
-    heroCall.setAttribute('href', 'tel:' + b.tel.replace(/\s+/g, ''));
-    $('heroCallNum').textContent = b.tel;
-    heroWa.setAttribute('href', 'https://wa.me/' + b.wa);
-    $('heroWaNum').textContent = b.waLabel;
-    tabCall.setAttribute('href', 'tel:' + b.tel.replace(/\s+/g, ''));
-    LS.set('branch', b.id);
-  }
 
   function applyStatic() {
     docEl.lang = state.lang;
@@ -753,8 +749,6 @@
 
   function renderAll() {
     applyStatic();
-    applyBranch();
-    renderBranchSelect();
     renderChrome();
     renderViews();
     syncCart();
@@ -893,7 +887,12 @@
 
     lines.push('*New order from Tea Day*');
     lines.push('Order no.: ' + id);
-    lines.push('Branch: Online');
+    if (needsBranch()) {
+      var picked = chosenBranch();
+      lines.push('Branch: ' + (picked ? picked.en : 'not selected'));
+    } else {
+      lines.push('Branch: Online');
+    }
     lines.push('Type: ' + ORDER_LABELS.type[state.orderType]);
     if (addr) lines.push(ORDER_LABELS.address[state.orderType] + ': ' + addr);
     lines.push(rule);
@@ -930,6 +929,14 @@
 
   function sendOrder() {
     if (!cart.size) return;
+    if (needsBranch() && !chosenBranch()) {
+      cartBranch.classList.remove('shake');
+      void cartBranch.offsetWidth;
+      cartBranch.classList.add('shake');
+      cartBranch.focus();
+      toast(t('needBranch'));
+      return;
+    }
     var addr = addrInput.value.trim();
     if (!addr) {
       addrInput.classList.remove('shake');
@@ -940,7 +947,8 @@
       return;
     }
     var msg = buildMessage(addr, noteInput.value.trim());
-    openExternal('https://wa.me/' + branch().wa + '?text=' + encodeURIComponent(msg));
+    var target = (needsBranch() ? chosenBranch() : null) || mainBranch();
+    openExternal('https://wa.me/' + target.wa + '?text=' + encodeURIComponent(msg));
 
     cart.clear();
     saveCart();
@@ -993,8 +1001,8 @@
 
   function setBranch(id) {
     state.branch = id;
-    renderBranchSelect();
-    applyBranch();
+    LS.set('branch', id);
+    renderCartBranch();
     if (ovInfo.classList.contains('open')) renderInfo();
   }
 
@@ -1196,7 +1204,7 @@
     renderList();
   });
 
-  branchSelect.addEventListener('change', function () { setBranch(branchSelect.value); });
+  cartBranch.addEventListener('change', function () { setBranch(cartBranch.value); });
   themeBtn.addEventListener('click', function () { setTheme(state.theme === 'dark' ? 'light' : 'dark'); });
   langBtn.addEventListener('click', function () { setLang(state.lang === 'ar' ? 'en' : 'ar'); });
   $('sendBtn').addEventListener('click', sendOrder);
