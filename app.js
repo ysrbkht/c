@@ -111,7 +111,7 @@
       cartTitle: 'سلة الطلبات', orderType: 'نوع الطلب',
       typeDelivery: 'توصيل', typePickup: 'استلام', typeDinein: 'في المطعم',
       addrDelivery: 'العنوان أو أقرب معلم', addrPickup: 'الاسم للطلب', addrDinein: 'رقم الطاولة',
-      phDelivery: 'مثال: سكن طلاب جامعة لوسيل، مبنى ٤', phPickup: 'اكتب اسمك', phDinein: 'مثال: طاولة ١٢',
+      phDelivery: 'مثال: لوسيل، مبنى ٤، شقة ٣', phPickup: 'اكتب اسمك', phDinein: 'مثال: طاولة ١٢',
       notesLabel: 'ملاحظات (اختياري)', notesPh: 'بدون شطة، سكر خفيف، زيادة ثوم…',
       itemsCount: 'عدد الأصناف', subtotal: 'المجموع', total: 'الإجمالي',
       copyOrder: 'نسخ الطلب', sendOrder: 'إرسال الطلب عبر واتساب',
@@ -153,7 +153,7 @@
       cartTitle: 'Your order', orderType: 'Order type',
       typeDelivery: 'Delivery', typePickup: 'Pickup', typeDinein: 'Dine-in',
       addrDelivery: 'Address or nearest landmark', addrPickup: 'Name for the order', addrDinein: 'Table number',
-      phDelivery: 'e.g. Lusail University dorms, building 4', phPickup: 'Your name', phDinein: 'e.g. Table 12',
+      phDelivery: 'e.g. Lusail, building 4, flat 3', phPickup: 'Your name', phDinein: 'e.g. Table 12',
       notesLabel: 'Notes (optional)', notesPh: 'No chilli, light sugar, extra garlic…',
       itemsCount: 'Items', subtotal: 'Subtotal', total: 'Total',
       copyOrder: 'Copy order', sendOrder: 'Send order via WhatsApp',
@@ -234,6 +234,7 @@
   var rail = $('rail');
   var catGrid = $('catGrid');
   var totalItems = $('totalItems');
+  var listHead = $('listHead');
   var listEmoji = $('listEmoji');
   var listTitle = $('listTitle');
   var listCount = $('listCount');
@@ -302,6 +303,11 @@
   function tint(cat, alpha) {
     return 'linear-gradient(160deg,' + rgba(cat.tint, alpha) + ',' + rgba(cat.tint, 0.05) + ')';
   }
+  /* Photos are optional: put images/<number>.jpg in the project and it shows
+     up on the card. If the file is missing, the category emoji underneath stays. */
+  function photoHTML(num, alt) {
+    return '<img src="images/' + esc(num) + '.jpg" alt="' + esc(alt) + '" loading="lazy" decoding="async" onerror="this.remove()">';
+  }
   function selOf(item) {
     var v = state.sel[item.num];
     return (typeof v === 'number' && v >= 0 && v < item.variants.length) ? v : 0;
@@ -330,6 +336,7 @@
       return '<button class="pop" type="button" data-open-item="' + esc(it.num) + '">' +
         '<span class="pop-art" style="background:' + tint(cat, 0.32) + '">' +
           '<span class="pop-num">#' + esc(it.num) + '</span>' +
+          photoHTML(it.num, itemName(it)) +
           '<span class="pop-emoji">' + cat.icon + '</span>' +
         '</span>' +
         '<span class="pop-body">' +
@@ -343,7 +350,7 @@
   function renderCatGrid() {
     catGrid.innerHTML = CATEGORIES.filter(function (c) { return c.id !== 'all'; }).map(function (c) {
       var n = COUNT_BY_CAT[c.id] || 0;
-      return '<a class="cat-tile" href="#/c/' + c.id + '">' +
+      return '<a class="cat-tile" href="#/c/' + c.id + '" style="--tint:' + rgba(c.tint, 0.2) + '">' +
         '<span class="cat-tile-emoji" style="background:' + rgba(c.tint, 0.24) + '">' + c.icon + '</span>' +
         '<span class="cat-tile-name">' + esc(catName(c)) + '</span>' +
         '<span class="cat-tile-count">' + n + ' ' + esc(t('itemWord')) + '</span>' +
@@ -412,14 +419,16 @@
       ? '<p class="dish-desc">' + esc(state.lang === 'ar' ? item.desc.ar : item.desc.en) + '</p>'
       : '';
     var vars = item.variants.length > 1
-      ? '<div class="dish-vars">' + item.variants.map(function (x, j) {
-          return '<button class="vchip" type="button" data-v="' + esc(item.num) + '" data-vi="' + j + '" aria-checked="' + (j === vi) + '">' +
+      ? '<div class="dish-vars" role="radiogroup">' + item.variants.map(function (x, j) {
+          return '<button class="vchip" type="button" role="radio" data-v="' + esc(item.num) + '" data-vi="' + j + '" aria-checked="' + (j === vi) + '">' +
             esc(vLabel(x)) + ' · ' + x.price + '</button>';
         }).join('') + '</div>'
       : '<span class="dish-single" data-single>' + esc(vLabel(v)) + '</span>';
 
     return '<article class="dish" data-item="' + esc(item.num) + '" style="--i:' + (i % 9) + '">' +
-      '<span class="dish-thumb" style="background:' + rgba(cat.tint, 0.22) + '">' + cat.icon + '</span>' +
+      '<span class="dish-thumb" style="background:' + rgba(cat.tint, 0.22) + '">' +
+        photoHTML(item.num, itemName(item)) + cat.icon +
+      '</span>' +
       '<div class="dish-main">' +
         '<div class="dish-meta"><span class="dish-num">#' + esc(item.num) + '</span>' + badge + '</div>' +
         '<button class="dish-title" type="button" data-open-item="' + esc(item.num) + '">' +
@@ -448,6 +457,7 @@
     var cat = isSearch ? null : CAT_BY_ID[state.cat];
     var list = applyFilters(scopeItems());
 
+    listHead.style.setProperty('--tint', rgba(cat ? cat.tint : '#1B7455', 0.26));
     listEmoji.textContent = isSearch ? '🔍' : (cat ? cat.icon : '🍽️');
     listTitle.textContent = isSearch ? t('searchResults') : (cat ? catName(cat) : '');
     listCount.textContent = list.length;
@@ -583,6 +593,7 @@
 
     detailBody.innerHTML =
       '<div class="d-hero" style="background:' + tint(cat, 0.32) + '">' +
+        photoHTML(it.num, itemName(it)) +
         '<span class="d-num">#' + esc(it.num) + '</span>' +
         '<span class="d-emoji">' + cat.icon + '</span>' +
       '</div>' +
@@ -645,8 +656,9 @@
   function applyBranch() {
     var b = branch();
     heroCall.setAttribute('href', 'tel:' + b.tel.replace(/\s+/g, ''));
-    heroCall.lastElementChild.textContent = t('call');
+    $('heroCallNum').textContent = b.tel;
     heroWa.setAttribute('href', 'https://wa.me/' + b.wa);
+    $('heroWaNum').textContent = b.waLabel;
     tabCall.setAttribute('href', 'tel:' + b.tel.replace(/\s+/g, ''));
     LS.set('branch', b.id);
   }
@@ -868,35 +880,38 @@
   }
 
   /* ----------------------------------------------------------------- order */
+  /* The order message is always English, whatever language the menu shows:
+     the restaurant reads it. Plain text only, so it renders the same everywhere. */
+  var ORDER_LABELS = {
+    address: { delivery: 'Address', pickup: 'Name', dinein: 'Table' },
+    type: { delivery: 'Delivery', pickup: 'Pickup', dinein: 'Dine-in' }
+  };
   function buildMessage(addr, notes) {
-    var b = branch();
-    var ar = state.lang === 'ar';
-    var typeLabel = t('type' + cap(state.orderType));
     var id = 'TD-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    var rule = '--------------------';
     var lines = [];
 
-    lines.push('*' + (ar ? 'طلب جديد — يوم الشاي' : 'New order — Tea Day') + '*');
-    lines.push('🧾 ' + id);
-    lines.push('———————————');
-    lines.push('🏪 ' + (ar ? 'الفرع' : 'Branch') + ': ' + (ar ? b.ar : b.en));
-    lines.push('📦 ' + (ar ? 'نوع الطلب' : 'Type') + ': ' + typeLabel);
-    if (addr) lines.push('📍 ' + addrLabel.textContent + ': ' + addr);
-    lines.push('———————————');
+    lines.push('*New order from Tea Day*');
+    lines.push('Order no.: ' + id);
+    lines.push('Branch: Online');
+    lines.push('Type: ' + ORDER_LABELS.type[state.orderType]);
+    if (addr) lines.push(ORDER_LABELS.address[state.orderType] + ': ' + addr);
+    lines.push(rule);
 
     var i = 1;
     cart.forEach(function (e) {
       var it = BY_NUM[e.num];
       if (!it) return;
       var v = it.variants[e.v];
-      lines.push(i + '. ' + itemName(it) + ' (' + vLabel(v) + ') × ' + e.qty + ' — ' + (v.price * e.qty) + ' QAR');
+      var size = v.en ? ' (' + v.en + ')' : '';
+      lines.push(i + '. ' + it.en + size + ' x ' + e.qty + ' = ' + (v.price * e.qty) + ' QAR');
       i++;
     });
 
-    lines.push('———————————');
-    lines.push('💰 *' + (ar ? 'الإجمالي' : 'Total') + ': ' + cartTotal() + ' QAR*');
-    if (notes) lines.push('📝 ' + (ar ? 'ملاحظات' : 'Notes') + ': ' + notes);
-    lines.push('');
-    lines.push('🕐 ' + new Date().toLocaleString('en-GB', {
+    lines.push(rule);
+    lines.push('*Total: ' + cartTotal() + ' QAR*');
+    if (notes) lines.push('Notes: ' + notes);
+    lines.push('Time: ' + new Date().toLocaleString('en-GB', {
       day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
     }));
 
@@ -1201,7 +1216,7 @@
       var open = document.querySelector('.overlay.open');
       if (open) closeSheet(open.id.replace('ov', '').toLowerCase());
     }
-    if (ev.key === '/' && document.activeElement !== searchInput && !/input|textarea/i.test(document.activeElement.tagName)) {
+    if (ev.key === '/' && !document.querySelector('.overlay.open') && document.activeElement !== searchInput && !/input|textarea/i.test(document.activeElement.tagName)) {
       ev.preventDefault();
       openSearch();
     }

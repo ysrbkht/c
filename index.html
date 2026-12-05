@@ -129,7 +129,7 @@
         </button>
 
         <div class="branch-card">
-          <div class="branch-head">
+          <div class="branch-top">
             <span class="branch-label">
               <svg class="ico"><use href="#i-pin"/></svg>
               <span data-i18n="branch">الفرع</span>
@@ -140,11 +140,13 @@
             </span>
           </div>
           <div class="branch-actions">
-            <a class="btn btn-glass" id="heroCall" href="tel:44146262">
-              <svg class="ico"><use href="#i-phone"/></svg><span data-i18n="call">اتصال</span>
+            <a class="contact-btn contact-call" id="heroCall" href="tel:44116262">
+              <span class="contact-ico"><svg class="ico"><use href="#i-phone"/></svg></span>
+              <span class="contact-txt"><b data-i18n="call">اتصال</b><small id="heroCallNum">4411 6262</small></span>
             </a>
-            <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">
-              <svg class="ico"><use href="#i-wa"/></svg><span data-i18n="whatsapp">واتساب</span>
+            <a class="contact-btn contact-wa" id="heroWa" href="#" target="_blank" rel="noopener">
+              <span class="contact-ico"><svg class="ico"><use href="#i-wa"/></svg></span>
+              <span class="contact-txt"><b data-i18n="whatsapp">واتساب</b><small id="heroWaNum">6698 6262</small></span>
             </a>
           </div>
         </div>
@@ -178,13 +180,15 @@
   <!-- ================= LIST (category / search) ================= -->
   <section class="view" id="viewList" hidden>
 
-    <div class="wrap list-head">
-      <div class="list-title-row">
-        <span class="list-emoji" id="listEmoji">🍔</span>
-        <h1 class="list-title" id="listTitle"></h1>
-        <span class="count-pill" id="listCount">0</span>
+    <div class="list-head" id="listHead">
+      <div class="wrap">
+        <div class="list-title-row">
+          <span class="list-emoji" id="listEmoji">🍔</span>
+          <h1 class="list-title" id="listTitle"></h1>
+          <span class="count-pill" id="listCount">0</span>
+        </div>
+        <p class="list-sub" id="listSub"></p>
       </div>
-      <p class="list-sub" id="listSub"></p>
     </div>
 
     <div class="toolbar">

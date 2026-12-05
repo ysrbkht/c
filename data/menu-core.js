@@ -32,7 +32,7 @@ window.MenuData = {
   ],
 
   branches: [
-    { id: 'lusail',        ar: 'لوسيل — قرب جامعة لوسيل', en: 'Lusail — near Lusail University', tel: '4414 6262', wa: '97431656262', waLabel: '3165 6262' },
+    /* the Lusail University branch has closed: orders go out as "online" */
     { id: 'lusail_marina', ar: 'لوسيل مارينا',            en: 'Lusail Marina',                   tel: '4411 6262', wa: '97466986262', waLabel: '6698 6262' },
     { id: 'rayyan',        ar: 'الريان',                  en: 'Al Rayyan',                       tel: '4431 6262', wa: '97431656262', waLabel: '3165 6262' },
     { id: 'wukair',        ar: 'الوكير',                  en: 'Al Wukair',                       tel: '4417 6262', wa: '97431656262', waLabel: '3165 6262' },
